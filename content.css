@@ -1,0 +1,319 @@
+/* VoiceDraft Content Script Styles */
+
+/* Field focus indication */
+.voicedraft-ready {
+    outline: 2px solid #33808d !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 4px rgba(51, 128, 141, 0.1) !important;
+}
+
+/* Field hint */
+.voicedraft-hint {
+    position: absolute;
+    background: #33808d;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    z-index: 999999;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: all 0.2s ease;
+}
+
+.voicedraft-ready:hover + .voicedraft-hint {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Recording indicator */
+.voicedraft-recording {
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 300px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.voicedraft-recording-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.voicedraft-recording-icon {
+    font-size: 24px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.voicedraft-recording-text {
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.voicedraft-recording-transcript {
+    margin-top: 8px;
+    font-size: 12px;
+    opacity: 0.8;
+    max-width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Processing indicator */
+.voicedraft-processing {
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.voicedraft-processing-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.voicedraft-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top: 2px solid white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.voicedraft-processing-text {
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* Inline UI */
+.voicedraft-inline-ui {
+    position: absolute;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 400px;
+    min-width: 300px;
+    z-index: 999999;
+    transform: translateY(-100%) translateY(-16px);
+    animation: slideIn 0.2s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-100%) translateY(-16px) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(-100%) translateY(-16px);
+    }
+}
+
+.voicedraft-drafts {
+    padding: 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.voicedraft-draft-option {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.voicedraft-draft-option:last-child {
+    margin-bottom: 0;
+}
+
+.voicedraft-draft-option:hover {
+    border-color: #33808d;
+    background: rgba(51, 128, 141, 0.05);
+}
+
+.voicedraft-draft-option.voicedraft-draft-primary {
+    border-color: #33808d;
+    background: rgba(51, 128, 141, 0.1);
+}
+
+.voicedraft-draft-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    margin-bottom: 4px;
+}
+
+.voicedraft-draft-primary .voicedraft-draft-label {
+    color: #33808d;
+}
+
+.voicedraft-draft-text {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #1f2937;
+}
+
+.voicedraft-actions {
+    padding: 16px;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.voicedraft-btn {
+    padding: 8px 16px;
+    border: 1px solid #e5e7eb;
+    background: white;
+    color: #374151;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.voicedraft-btn:hover {
+    background: #f9fafb;
+    border-color: #d1d5db;
+}
+
+.voicedraft-btn-primary {
+    background: #33808d;
+    color: white;
+    border-color: #33808d;
+}
+
+.voicedraft-btn-primary:hover {
+    background: #2d7079;
+    border-color: #2d7079;
+}
+
+.voicedraft-btn-close {
+    padding: 4px 8px;
+    background: transparent;
+    border: none;
+    color: #6b7280;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.voicedraft-btn-close:hover {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+/* Error/Status messages */
+.voicedraft-error,
+.voicedraft-status {
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    max-width: 300px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: fadeInOut 5s ease-in-out;
+}
+
+.voicedraft-error {
+    background: rgba(220, 38, 38, 0.95);
+}
+
+.voicedraft-status {
+    background: rgba(34, 197, 94, 0.95);
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translateY(10px); }
+    10%, 90% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-10px); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .voicedraft-inline-ui {
+        max-width: calc(100vw - 32px);
+        min-width: calc(100vw - 32px);
+        left: 16px !important;
+        right: 16px !important;
+    }
+    
+    .voicedraft-recording,
+    .voicedraft-processing,
+    .voicedraft-error,
+    .voicedraft-status {
+        max-width: calc(100vw - 32px);
+        left: 16px !important;
+        right: 16px !important;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .voicedraft-inline-ui {
+        background: #1f2937;
+        border-color: #374151;
+        color: #f9fafb;
+    }
+    
+    .voicedraft-drafts {
+        border-color: #374151;
+    }
+    
+    .voicedraft-draft-option {
+        border-color: #374151;
+        background: #111827;
+    }
+    
+    .voicedraft-draft-option:hover {
+        background: rgba(51, 128, 141, 0.2);
+    }
+    
+    .voicedraft-draft-option.voicedraft-draft-primary {
+        background: rgba(51, 128, 141, 0.3);
+    }
+    
+    .voicedraft-draft-text {
+        color: #f9fafb;
+    }
+    
+    .voicedraft-btn {
+        background: #374151;
+        color: #f9fafb;
+        border-color: #4b5563;
+    }
+    
+    .voicedraft-btn:hover {
+        background: #4b5563;
+    }
+}

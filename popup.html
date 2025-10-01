@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceDraft</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 380px;
+            min-height: 400px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f9fafb;
+            color: #1f2937;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #33808d 0%, #2d7079 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .main {
+            padding: 20px;
+        }
+
+        .status-section {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border: 1px solid #e5e7eb;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+
+        .status-text {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .instructions {
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.4;
+        }
+
+        .record-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .record-btn {
+            width: 80px;
+            height: 80px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #33808d 0%, #2d7079 100%);
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 24px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(51, 128, 141, 0.3);
+        }
+
+        .record-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(51, 128, 141, 0.4);
+        }
+
+        .record-btn.recording {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            animation: pulse 1.5s infinite;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .timer {
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+        }
+
+        .timer.recording {
+            color: #dc2626;
+        }
+
+        .recent-section {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            border: 1px solid #e5e7eb;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #1f2937;
+        }
+
+        .recent-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #f3f4f6;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+
+        .recent-item:hover {
+            background: #f9fafb;
+            border-radius: 4px;
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+
+        .recent-question {
+            font-size: 12px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 2px;
+        }
+
+        .recent-preview {
+            font-size: 11px;
+            color: #6b7280;
+            line-height: 1.3;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .recent-time {
+            font-size: 10px;
+            color: #9ca3af;
+            margin-top: 2px;
+        }
+
+        .footer {
+            padding: 16px 20px;
+            border-top: 1px solid #e5e7eb;
+            background: white;
+            display: flex;
+            gap: 8px;
+        }
+
+        .footer-btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            color: #374151;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .footer-btn:hover {
+            background: #f9fafb;
+            border-color: #d1d5db;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 20px;
+            color: #6b7280;
+        }
+
+        .empty-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+            opacity: 0.5;
+        }
+
+        .empty-text {
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            color: #dc2626;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            margin-bottom: 16px;
+            border-left: 3px solid #dc2626;
+            display: none;
+        }
+
+        .error-message.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>VoiceDraft</h1>
+        <p>Speak your thoughts, get polished text</p>
+    </div>
+
+    <div class="main">
+        <div class="status-section">
+            <div class="status-indicator">
+                <div class="status-dot" id="status-dot"></div>
+                <div class="status-text" id="status-text">Ready</div>
+            </div>
+            <div class="instructions">
+                Focus on a text field on any website, then click record or press <strong>Cmd+Shift+M</strong> to start voice input.
+            </div>
+        </div>
+
+        <div class="error-message" id="error-message"></div>
+
+        <div class="record-section">
+            <button class="record-btn" id="record-btn">🎤</button>
+            <div class="timer" id="timer">0:00</div>
+        </div>
+
+        <div class="recent-section">
+            <div class="section-title">Recent Drafts</div>
+            <div id="recent-drafts">
+                <div class="empty-state">
+                    <div class="empty-icon">📝</div>
+                    <div class="empty-text">No drafts yet.<br>Start by recording your voice!</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <button class="footer-btn" id="options-btn">Options</button>
+        <button class="footer-btn" id="help-btn">Help</button>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

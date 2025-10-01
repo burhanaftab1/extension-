@@ -1,0 +1,40 @@
+{
+  "name": "voicedraft-chrome-extension",
+  "version": "0.1.0",
+  "description": "Turn spoken thoughts and personal context into polished, first-person answers for any input field on the web—instantly.",
+  "main": "manifest.json",
+  "scripts": {
+    "build": "echo 'No build process needed - extension ready to load'",
+    "test": "echo 'Manual testing required - load in Chrome dev mode'",
+    "package": "zip -r voicedraft-extension.zip . -x '*.git*' 'node_modules/*' '*.DS_Store*'"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/voicedraft-chrome-extension.git"
+  },
+  "keywords": [
+    "chrome-extension",
+    "voice-recognition",
+    "speech-to-text",
+    "ai",
+    "gpt",
+    "productivity",
+    "automation",
+    "text-generation",
+    "voice-input",
+    "accessibility"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yourusername/voicedraft-chrome-extension/issues"
+  },
+  "homepage": "https://github.com/yourusername/voicedraft-chrome-extension#readme",
+  "engines": {
+    "chrome": ">=88.0"
+  },
+  "browserslist": [
+    "Chrome >= 88",
+    "Edge >= 88"
+  ]
+}
